@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JINOXX BOT ⚡</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Cairo:wght@400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);
+            min-height: 100vh;
+            color: #fff;
+            overflow-x: hidden;
+        }
+        
+        .matrix-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text y="20" font-family="monospace" font-size="10" fill="%2300ff2250" opacity="0.3">01010101</text><text y="40" font-family="monospace" font-size="10" fill="%2300ff2240" opacity="0.2">11001100</text><text y="60" font-family="monospace" font-size="10" fill="%2300ff2230" opacity="0.1">10101010</text></svg>') repeat;
+            animation: matrix-scroll 20s linear infinite;
+            z-index: -1;
+        }
+        
+        @keyframes matrix-scroll {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-100px); }
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 40px 20px;
+        }
+        
+        .logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #00ff22, #00cc1b, #22ff44);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 255, 34, 0.5);
+            margin-bottom: 20px;
+            animation: glow-pulse 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes glow-pulse {
+            from { 
+                text-shadow: 0 0 30px rgba(0, 255, 34, 0.5);
+                filter: brightness(1);
+            }
+            to { 
+                text-shadow: 0 0 50px rgba(0, 255, 34, 0.8), 0 0 100px rgba(0, 255, 34, 0.3);
+                filter: brightness(1.2);
+            }
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #00ff22;
+            opacity: 0.8;
+            font-family: 'Orbitron', monospace;
+            letter-spacing: 2px;
+        }
+        
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 60px 0;
+        }
+        
+        .pricing-card {
+            background: linear-gradient(145deg, rgba(0, 255, 34, 0.1), rgba(0, 255, 34, 0.05));
+            border: 2px solid transparent;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+            transition: all 0.4s ease;
+            animation: card-float 3s ease-in-out infinite;
+        }
+        
+        .pricing-card:nth-child(1) { animation-delay: 0s; }
+        .pricing-card:nth-child(2) { animation-delay: 1s; }
+        .pricing-card:nth-child(3) { animation-delay: 2s; }
+        .pricing-card:nth-child(4) { animation-delay: 3s; }
+        
+        @keyframes card-float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, #00ff22, #22ff44, #00cc1b, #44ff66);
+            border-radius: 20px;
+            padding: 2px;
+            z-index: -1;
+            animation: border-glow 3s ease-in-out infinite;
+        }
+        
+        @keyframes border-glow {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+        
+        .pricing-card::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            right: 2px;
+            bottom: 2px;
+            background: linear-gradient(145deg, rgba(26, 26, 46, 0.95), rgba(16, 33, 62, 0.95));
+            border-radius: 18px;
+            z-index: -1;
+        }
+        
+        .pricing-card:hover {
+            transform: translateY(-15px) scale(1.05);
+            box-shadow: 0 20px 50px rgba(0, 255, 34, 0.3);
+        }
+        
+        .card-icon {
+            font-size: 3rem;
+            color: #00ff22;
+            margin-bottom: 20px;
+            display: block;
+            animation: icon-spin 10s linear infinite;
+        }
+        
+        @keyframes icon-spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .card-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #00ff22;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+        
+        .card-price {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(45deg, #00ff22, #44ff66);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+            font-family: 'Orbitron', monospace;
+        }
+        
+        .card-currency {
+            font-size: 1rem;
+            color: #00cc1b;
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+        
+        .buy-button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: linear-gradient(45deg, #00ff22, #22ff44);
+            color: #000;
+            padding: 12px 25px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 700;
+            font-family: 'Orbitron', monospace;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 255, 34, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .buy-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(0, 255, 34, 0.5);
+            background: linear-gradient(45deg, #22ff44, #44ff66);
+        }
+        
+        .buy-button:active {
+            transform: translateY(-1px) scale(1.02);
+        }
+        
+        .buy-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .buy-button:hover::before {
+            left: 100%;
+        }
+        
+        .buy-icon {
+            font-size: 1rem;
+            animation: cart-bounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes cart-bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-3px); }
+            60% { transform: translateY(-1px); }
+        }
+        
+        .special-card {
+            background: linear-gradient(145deg, rgba(255, 215, 0, 0.1), rgba(255, 215, 0, 0.05));
+            border: 2px solid #ffd700;
+            position: relative;
+            transform: scale(1.05);
+        }
+        
+        .special-card::before {
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #ffcc00, #ffe55c);
+        }
+        
+        .special-card .card-icon {
+            color: #ffd700;
+        }
+        
+        .special-card .card-title {
+            color: #ffd700;
+        }
+        
+        .special-card .card-price {
+            background: linear-gradient(45deg, #ffd700, #ffe55c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .contact-section {
+            text-align: center;
+            margin: 80px 0 40px;
+            padding: 40px;
+            background: linear-gradient(145deg, rgba(0, 255, 34, 0.05), rgba(0, 255, 34, 0.02));
+            border-radius: 25px;
+            border: 1px solid rgba(0, 255, 34, 0.2);
+        }
+        
+        .contact-title {
+            font-family: 'Orbitron', monospace;
+            font-size: 2rem;
+            color: #00ff22;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+        
+        .telegram-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            background: linear-gradient(45deg, #00ff22, #22ff44);
+            color: #000;
+            padding: 20px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            font-family: 'Orbitron', monospace;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 30px rgba(0, 255, 34, 0.3);
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-glow {
+            0%, 100% {
+                box-shadow: 0 10px 30px rgba(0, 255, 34, 0.3);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 15px 40px rgba(0, 255, 34, 0.5);
+                transform: scale(1.02);
+            }
+        }
+        
+        .telegram-link:hover {
+            transform: scale(1.1);
+            box-shadow: 0 20px 60px rgba(0, 255, 34, 0.6);
+            background: linear-gradient(45deg, #22ff44, #44ff66);
+        }
+        
+        .telegram-icon {
+            font-size: 1.5rem;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 60px;
+            border-top: 1px solid rgba(0, 255, 34, 0.2);
+        }
+        
+        .footer-text {
+            color: #00ff22;
+            opacity: 0.6;
+            font-family: 'Orbitron', monospace;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            .pricing-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .pricing-card {
+                padding: 25px;
+            }
+            
+            .contact-section {
+                margin: 60px 0 30px;
+                padding: 30px 20px;
+            }
+            
+            .telegram-link {
+                padding: 15px 30px;
+                font-size: 1rem;
+            }
+        }
+        
+        .particle {
+            position: absolute;
+            background: #00ff22;
+            pointer-events: none;
+            border-radius: 50%;
+            animation: particle-float 8s infinite linear;
+        }
+        
+        @keyframes particle-float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="matrix-bg"></div>
+    
+    <div class="container">
+        <header class="header">
+            <h1 class="logo">JINOXX BOT ⚡</h1>
+            <p class="subtitle">Advanced Gaming Bot Solutions</p>
+        </header>
+        
+        <div class="pricing-grid">
+            <div class="pricing-card">
+                <i class="fas fa-clock card-icon"></i>
+                <h3 class="card-title">يومي</h3>
+                <div class="card-price">100</div>
+                <div class="card-currency">جوهرة</div>
+                <a href="https://t.me/Jinoxx_Cheat" class="buy-button" target="_blank">
+                    <i class="fas fa-shopping-cart buy-icon"></i>
+                    شراء
+                </a>
+            </div>
+            
+            <div class="pricing-card">
+                <i class="fas fa-calendar-week card-icon"></i>
+                <h3 class="card-title">أسبوعي</h3>
+                <div class="card-price">500</div>
+                <div class="card-currency">جوهرة</div>
+                <a href="https://t.me/Jinoxx_Cheat" class="buy-button" target="_blank">
+                    <i class="fas fa-shopping-cart buy-icon"></i>
+                    شراء
+                </a>
+            </div>
+            
+            <div class="pricing-card">
+                <i class="fas fa-calendar-alt card-icon"></i>
+                <h3 class="card-title">شهري</h3>
+                <div class="card-price">1500</div>
+                <div class="card-currency">جوهرة</div>
+                <a href="https://t.me/Jinoxx_Cheat" class="buy-button" target="_blank">
+                    <i class="fas fa-shopping-cart buy-icon"></i>
+                    شراء
+                </a>
+            </div>
+            
+            <div class="pricing-card special-card">
+                <i class="fas fa-crown card-icon"></i>
+                <h3 class="card-title">البانل</h3>
+                <div class="card-price">VIP</div>
+                <div class="card-currency">في الخاص</div>
+                <a href="https://t.me/Jinoxx_Cheat" class="buy-button" target="_blank">
+                    <i class="fas fa-shopping-cart buy-icon"></i>
+                    شراء
+                </a>
+            </div>
+        </div>
+        
+        <section class="contact-section">
+            <h2 class="contact-title">تواصل معنا</h2>
+            <a href="https://t.me/Jinoxx_Cheat" class="telegram-link" target="_blank">
+                <i class="fab fa-telegram telegram-icon"></i>
+                @Jinoxx_Cheat
+            </a>
+        </section>
+        
+        <footer class="footer">
+            <p class="footer-text">© 2024 JINOXX BOT - All Rights Reserved</p>
+        </footer>
+    </div>
+    
+    <script>
+        // Create floating particles
+        function createParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + 'vw';
+            particle.style.width = particle.style.height = Math.random() * 4 + 2 + 'px';
+            particle.style.animationDuration = (Math.random() * 3 + 5) + 's';
+            particle.style.opacity = Math.random() * 0.8 + 0.2;
+            document.body.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 8000);
+        }
+        
+        // Generate particles periodically
+        setInterval(createParticle, 300);
+        
+        // Add hover effects to pricing cards
+        document.querySelectorAll('.pricing-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.background = 'linear-gradient(145deg, rgba(0, 255, 34, 0.2), rgba(0, 255, 34, 0.1))';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.background = 'linear-gradient(145deg, rgba(0, 255, 34, 0.1), rgba(0, 255, 34, 0.05))';
+            });
+        });
+        
+        // Add click effect to all buy buttons and telegram links
+        document.querySelectorAll('.buy-button, .telegram-link').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.cssText = `
+                    position: absolute;
+                    width: ${size}px;
+                    height: ${size}px;
+                    left: ${x}px;
+                    top: ${y}px;
+                    background: rgba(255, 255, 255, 0.3);
+                    border-radius: 50%;
+                    transform: scale(0);
+                    animation: ripple 0.6s ease-out;
+                    pointer-events: none;
+                `;
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+        
+        // Add CSS for ripple animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
